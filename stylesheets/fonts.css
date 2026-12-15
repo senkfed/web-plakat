@@ -1,0 +1,14 @@
+@font-face {
+    font-family: 'Tovar';
+    src: url("../fonts/Tovar.woff") format("woff");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Helvetica Neue';
+    src: url("../fonts/Helvetica-Neue-Black.woff") format("woff");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+}

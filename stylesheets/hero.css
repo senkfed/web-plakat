@@ -1,0 +1,231 @@
+@property --s {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  height: calc(895 * var(--u));
+  overflow: hidden;
+  background: var(--green);
+}
+
+.hero > * {
+  grid-area: 1 / 1;
+}
+
+.hero__rings {
+  background: repeating-radial-gradient(
+    circle at 50% 50%,
+    var(--yellow) var(--s),
+    var(--yellow) calc(var(--s) + 56 * var(--u)),
+    var(--green) calc(var(--s) + 56 * var(--u)),
+    var(--green) calc(var(--s) + 112 * var(--u))
+  );
+  animation: rings 3s linear infinite;
+}
+
+@keyframes rings {
+  to { --s: calc(112 * var(--u)); }
+}
+
+.sq {
+  position: relative;
+  width: calc(62 * var(--u));
+  height: calc(62 * var(--u));
+  background: var(--pink);
+  border: calc(8 * var(--u)) solid var(--green);
+}
+
+.sq--tl {
+  justify-self: start;
+  align-self: start;
+  margin-left: calc(var(--c) * 74 * var(--u));
+  margin-top: calc(var(--r) * 74 * var(--u));
+}
+
+.sq--br {
+  justify-self: end;
+  align-self: end;
+  margin-right: calc((3 - var(--c)) * 74 * var(--u));
+  margin-bottom: calc((1 - var(--r)) * 74 * var(--u));
+}
+
+.hero__logo {
+  place-self: center;
+  position: relative;
+  width: calc(1200 * var(--u));
+  height: auto;
+  rotate: -7deg;
+}
+
+.orbit {
+  place-self: center;
+  position: relative;
+  --a: 510;
+  --b: 340;
+  --T: 24s;
+}
+
+.orbit__x,
+.orbit__y {
+  animation-duration: calc(var(--T) / 2);
+  animation-timing-function: cubic-bezier(.37, 0, .63, 1);
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.orbit__x {
+  animation-name: orbit-x;
+  animation-delay: var(--d);
+}
+
+.orbit__y {
+  animation-name: orbit-y;
+  animation-delay: calc(var(--d) - var(--T) / 4);
+}
+
+@keyframes orbit-x {
+  from { transform: translateX(calc(var(--a) * var(--u) * -1)); }
+  to   { transform: translateX(calc(var(--a) * var(--u))); }
+}
+
+@keyframes orbit-y {
+  from { transform: translateY(calc(var(--b) * var(--u) * -1)); }
+  to   { transform: translateY(calc(var(--b) * var(--u))); }
+}
+
+.orbit--10  { --d: -15.2s; }
+.orbit--20  { --d: -2s; }
+.orbit--run { --d: -9.5s; }
+
+
+.tag {
+  position: relative;
+  display: grid;
+  place-items: center;
+  rotate: 15deg;
+  font-family: 'Helvetica Neue', 'Arial Black', Arial, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.tag > * {
+  grid-area: 1 / 1;
+}
+
+.tag__bg {
+  display: block;
+  width: calc(var(--w) * var(--u));
+  height: auto;
+  overflow: visible;
+}
+
+.tag__bg .stroke,
+.tag__bg .stroke * {
+  fill: var(--green);
+  stroke: var(--green);
+  stroke-width: 16;
+  stroke-linejoin: round;
+}
+
+.tag__bg .fill,
+.tag__bg .fill * {
+  stroke: none;
+}
+
+.tag__text {
+  position: relative;
+  text-align: center;
+}
+
+.tag--10 {
+  --w: 290;
+}
+.tag--10 .fill,
+.tag--10 .fill * { fill: var(--blue); }
+.tag--10 .tag__text {
+  color: var(--yellow);
+  font-size: calc(82 * var(--u));
+  letter-spacing: -0.07em;
+  padding-right: calc(4 * var(--u));
+}
+
+.tag--20 {
+  --w: 325;
+}
+.tag--20 .fill { fill: var(--pink); }
+.tag--20 .tag__text {
+  color: var(--blue);
+  font-size: calc(98 * var(--u));
+  letter-spacing: -0.03em;
+  padding-right: calc(3 * var(--u));
+}
+
+.tag--run {
+  --w: 435;
+}
+.tag--run .fill { fill: var(--yellow); }
+.tag--run .tag__text {
+  color: var(--blue);
+  font-size: calc(53 * var(--u));
+  line-height: 1.02;
+}
+
+.ticker {
+  position: relative;
+  overflow: hidden;
+  background: var(--pink);
+  border-top: calc(8 * var(--u)) solid var(--green);
+  border-bottom: calc(8 * var(--u)) solid var(--green);
+  padding-block: calc(4 * var(--u));
+  font-family: 'Tovar', 'Arial Black', Arial, sans-serif;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.ticker__row {
+  position: relative;
+  height: calc(52 * var(--u));
+  display: flex;
+  align-items: center;
+}
+
+.ticker__track {
+  display: flex;
+  width: max-content;
+  animation: ticker 30s linear infinite;
+}
+
+.ticker__row--2 .ticker__track {
+  animation-delay: -7s;
+}
+
+.ticker__group {
+  display: flex;
+  flex: none;
+}
+
+.ticker__group span {
+  flex: none;
+  padding-right: calc(50 * var(--u));
+  font-size: calc(60 * var(--u));
+  line-height: 1;
+  white-space: nowrap;
+}
+
+@keyframes ticker {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__rings,
+  .orbit__x,
+  .orbit__y,
+  .ticker__track {
+    animation: none;
+  }
+}
