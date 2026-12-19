@@ -1,0 +1,71 @@
+.screen--3 {
+  --inset: 44; 
+  display: grid;
+  grid-template-columns: calc(675 * var(--u)) 1fr;
+  height: calc(914 * var(--u));
+  background: var(--yellow);
+  overflow: hidden;
+}
+
+/* --- баннер: оранжевый, наклон -8° --- */
+.s3__left { display: grid; place-items: center; }
+.banner {
+  position: relative;
+  display: grid;
+  width: calc(556 * var(--u));
+  height: calc(706 * var(--u));
+  padding: calc(var(--inset) * var(--u));
+  box-sizing: border-box;
+  background: var(--orange);
+  border-radius: calc(24 * var(--u));
+  rotate: -8deg;
+  color: var(--green);
+  font-synthesis: none;
+}
+
+.banner__num {
+  grid-area: 1/1; justify-self: start; align-self: start;
+  font-family: "Tovar", "Arial Black", Arial, sans-serif;
+  font-weight: 700; font-size: calc(230 * var(--u)); line-height: 1;
+  text-box: trim-both cap alphabetic;
+  translate: 0 calc(-14 * var(--u));
+}
+.banner__title {
+  grid-area: 1/1; justify-self: end; align-self: start;
+  writing-mode: vertical-rl;
+  font-family: "Helvetica Neue", "Arial Black", Arial, sans-serif;
+  font-weight: 700; font-size: calc(88 * var(--u)); line-height: 1;
+  text-transform: uppercase;
+  text-box: trim-both cap alphabetic;
+}
+.banner__text {
+  grid-area: 1/1; justify-self: start; align-self: end; margin: 0;
+  font-family: "Tovar", "Arial Black", Arial, sans-serif;
+  font-weight: 700; font-size: calc(66 * var(--u)); line-height: .92;
+  text-box: trim-both cap alphabetic;
+}
+
+.s3__right { display: grid; place-items: center; background: var(--green); isolation: isolate; }
+.esc { display: block; width: calc(662 * var(--u)); height: calc(858 * var(--u)); overflow: visible; }
+.esc__excl { mix-blend-mode: exclusion; }
+.esc__balls { mix-blend-mode: difference; }
+.esc__balls circle { fill: #F1FF00; }
+
+.ball {
+  offset-rotate: 0deg;
+  offset-distance: 0%;
+  animation: ride 8s infinite backwards;
+}
+.ball--a { offset-path: path("M120 66 L218 150 L464 498 L554 498"); animation-delay: 0s; }
+.ball--b { offset-path: path("M122 338 L201 420 L448 770 L554 770"); animation-delay: 1.5s; }
+.ball--c { offset-path: path("M546 258 L446 330 L182 705 L108 705"); animation-delay: 0s; }
+
+@keyframes ride {
+  0%      { offset-distance: 0%;   animation-timing-function: cubic-bezier(.45,0,.55,1); }
+  37.5%   { offset-distance: 100%; }
+  50%     { offset-distance: 100%; animation-timing-function: cubic-bezier(.45,0,.55,1); }
+  87.5%   { offset-distance: 0%; }
+  100%    { offset-distance: 0%; }
+}
+
+@media (prefers-reduced-motion: reduce) { .ball { animation: none; } }
