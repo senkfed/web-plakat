@@ -1,0 +1,43 @@
+@media (max-width: 599px) {
+  .screen--4 {
+    --m: calc(100vw / 475);
+    height: calc(599 * var(--m));
+  }
+
+  .turbo {
+    margin-left: calc(48 * var(--m));
+    width: calc(372 * var(--m));
+    height: calc(58 * var(--m));
+  }
+  .turbo__bg { scale: 1 1.16; }
+  .turbo__text { position: relative; font-size: calc(33 * var(--m)); }
+
+  .s4__row {
+    display: grid;
+    grid-template-columns: calc(160 * var(--m)) calc(160 * var(--m));
+    grid-auto-rows: calc(160 * var(--m));
+    gap: calc(24 * var(--m)) calc(26 * var(--m));
+    justify-content: start;
+    align-items: center;
+    height: auto;
+    margin-top: calc(-2 * var(--m));
+    padding: 0 0 0 calc(62 * var(--m));
+  }
+
+  .targets { display: contents; }
+  .target { --u: calc(100vw / 549); }
+  .target__hole {
+    width: calc(80 * var(--m));
+    height: calc(80 * var(--m));
+    font-size: calc(70 * var(--m));
+  }
+
+  .s4__digit {
+    margin-left: 0;
+    overflow: visible;
+    height: calc(122 * var(--m));
+    padding-bottom: calc(45 * var(--m));
+    font-size: calc(236 * var(--m));
+    line-height: calc(77 * var(--m));
+  }
+}

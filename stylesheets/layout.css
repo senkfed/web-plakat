@@ -17,12 +17,6 @@
   }
 }
 
-@media (max-width: 599px) {
-  :root {
-    --u: calc(100vw / 475);
-  }
-}
-
 html, body {
   overflow-x: hidden;
   background: var(--green);
@@ -35,11 +29,6 @@ html, body {
 @media (max-width: 900px) {
   .screen--2.v1 { display: none; }
   .screen.v2 { display: grid; }
-}
-
-@media (max-width: 599px) {
-  .screen.v2 { display: none; }
-  .screen.v3 { display: grid; }
 }
 
 @media (max-width: 900px) {

@@ -4,8 +4,7 @@
 
 .s2a .s2__stripes {
   width: 100%;
-  height: calc(976 * var(--u));
-  margin-top: calc(22 * var(--u));
+  height: calc(998 * var(--u));
   background-image: linear-gradient(90deg, transparent 0 58.4%, var(--orange) 58.4% 98.4%, transparent 98.4%);
   background-size: calc(185 * var(--u)) 100%;
   animation: stripes-2 6.8s linear infinite;
