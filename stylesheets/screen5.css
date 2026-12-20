@@ -1,0 +1,132 @@
+.screen--5 {
+  display: grid;
+  grid-template-rows: auto auto;
+  background: var(--yellow);
+}
+
+.s5__scan {
+  display: grid;
+  height: calc(32 * var(--u));
+  background: var(--yellow);
+  isolation: isolate;
+}
+.s5__scan::before { content: ""; background: var(--pink); mix-blend-mode: difference; }
+
+.shelf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: calc(271 * var(--u)) calc(36 * var(--u)) calc(431 * var(--u)) calc(34 * var(--u));
+  background: var(--green);
+  overflow: hidden;
+  isolation: isolate;
+}
+.shelf > * { grid-area: 1 / 1 / -1 / -1; }
+.board { background: var(--yellow); }
+.board--mid { grid-area: 2 / 1; }
+.board--low { grid-area: 4 / 1; }
+.wall { z-index: 1; width: calc(26 * var(--u)); background: var(--yellow); }
+.wall--r { justify-self: end; }
+
+.at {
+  justify-self: start;
+  align-self: start;
+  margin: calc(var(--y) * var(--u)) 0 0 calc(var(--x) * var(--u));
+  width: calc(var(--w) * var(--u));
+}
+svg.at { display: block; height: auto; }
+
+.bottle { fill: var(--blue); }
+.bottle ellipse { fill: none; stroke: var(--blue); stroke-width: 11; }
+
+.dumbbell {
+  aspect-ratio: 480 / 226;
+  display: grid;
+  grid-template-columns: 144fr 189fr 147fr;
+  background: linear-gradient(var(--yellow) 0 0) center / 100% 10.2% no-repeat;
+}
+.dumbbell::before, .dumbbell::after {
+  content: "";
+  background: var(--yellow);
+  border-radius: calc(28 * var(--u));
+}
+.dumbbell::after { grid-column: 3; }
+
+.box { aspect-ratio: 263 / 271; background: var(--blue); }
+
+.ball { fill: var(--yellow); }
+.ball circle { fill: var(--blue); stroke: var(--yellow); stroke-width: 11; }
+.ball path { fill: none; stroke: var(--yellow); stroke-width: 8; }
+
+.necklace path { stroke: var(--yellow); stroke-width: 58; stroke-linecap: round; }
+
+.glove { fill: var(--blue); stroke: var(--blue); stroke-width: 11; }
+
+.plates {
+  --h: calc(68 * var(--u));
+  height: var(--h);
+  border-radius: var(--h);
+  background: var(--yellow);
+  box-shadow: 0 calc(61 * var(--u)) var(--yellow), 0 calc(121 * var(--u)) var(--yellow);
+}
+
+.win {
+  width: auto;
+  height: calc(var(--h) * var(--u));
+  translate: -50% -50%;
+  rotate: calc(var(--r) * 1deg);
+}
+
+.scan {
+  z-index: 2;
+  justify-self: start;
+  align-self: start;
+  animation: scan 20s infinite;
+  animation-timing-function: ease-in-out;
+}
+.scan__rect {
+  margin: calc(95 * var(--u)) 0 0 calc(26 * var(--u));
+  width: calc(316 * var(--u));
+  height: calc(136 * var(--u));
+  border-radius: calc(28 * var(--u));
+  background: var(--pink);
+}
+.scan__dot {
+  margin: calc(55 * var(--u)) 0 0 calc(76 * var(--u));
+  width: calc(216 * var(--u));
+  height: calc(216 * var(--u));
+  border-radius: 50%;
+  background: var(--yellow);
+  mix-blend-mode: difference;
+}
+.scan__text {
+  margin: calc(100 * var(--u)) 0 0 calc(26 * var(--u));
+  width: calc(316 * var(--u));
+  text-align: center;
+  font-family: "Helvetica Neue", "Arial Black", Arial, sans-serif;
+  font-weight: 700;
+  font-size: calc(100 * var(--u));
+  line-height: calc(126 * var(--u));
+  color: var(--blue);
+}
+
+@keyframes scan {
+  0%     { translate: calc(0 * var(--u)) calc(0 * var(--u)); }
+  5.03%  { translate: calc(0 * var(--u)) calc(0 * var(--u)); }
+  12.56% { translate: calc(176 * var(--u)) calc(-26 * var(--u)); }
+  16.08% { translate: calc(176 * var(--u)) calc(-26 * var(--u)); }
+  25.13% { translate: calc(607 * var(--u)) calc(8 * var(--u)); }
+  28.64% { translate: calc(607 * var(--u)) calc(8 * var(--u)); }
+  37.69% { translate: calc(1064 * var(--u)) calc(-29 * var(--u)); }
+  41.21% { translate: calc(1064 * var(--u)) calc(-29 * var(--u)); }
+  53.27% { translate: calc(1188 * var(--u)) calc(478 * var(--u)); }
+  56.78% { translate: calc(1188 * var(--u)) calc(478 * var(--u)); }
+  63.82% { translate: calc(825 * var(--u)) calc(455 * var(--u)); }
+  67.34% { translate: calc(825 * var(--u)) calc(455 * var(--u)); }
+  74.37% { translate: calc(481 * var(--u)) calc(465 * var(--u)); }
+  77.89% { translate: calc(481 * var(--u)) calc(465 * var(--u)); }
+  86.93% { translate: calc(68 * var(--u)) calc(397 * var(--u)); }
+  90.45% { translate: calc(68 * var(--u)) calc(397 * var(--u)); }
+  100%   { translate: calc(0 * var(--u)) calc(0 * var(--u)); }
+}
+
+@media (prefers-reduced-motion: reduce) { .scan { animation: none; } }
