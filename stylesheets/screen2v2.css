@@ -1,0 +1,55 @@
+.screen--2.v2 { height: auto; }
+.screen--2.s2a { height: calc(998 * var(--u)); }
+.screen--2.s2b { height: calc(1136 * var(--u)); }
+
+.s2a .s2__stripes {
+  width: 100%;
+  height: calc(976 * var(--u));
+  margin-top: calc(22 * var(--u));
+  background-image: linear-gradient(90deg, transparent 0 58.4%, var(--orange) 58.4% 98.4%, transparent 98.4%);
+  background-size: calc(185 * var(--u)) 100%;
+  animation: stripes-2 6.8s linear infinite;
+}
+@keyframes stripes-2 {
+  to { background-position-x: calc(185 * var(--u)); }
+}
+
+.s2a .pct--yellow {
+  --cx: 277;  --cy: 604;
+  --img: 1000;
+  --ix: 200;    --iy: 50;
+  --fs: 629;
+  --tx: -103;  --ty: 14;
+  --tr: 0;
+}
+
+.s2a .start__bg { width: calc(572 * var(--u)); height: calc(160 * var(--u)); }
+.s2a .start__text { font-size: calc(100 * var(--u)); }
+
+.s2b .s2__digit { font-size: calc(300 * var(--u)); }
+
+.s2b .lights {
+  scale: 1.05;
+  transform-origin: 0 0;
+}
+
+.s2b .pct--blue {
+  --cx: 690;  --cy: 368;
+  --img: 1000;
+  --ix: -250;    --iy: 0;
+  --fs: 480;
+  --tx: 3;    --ty: 61;
+  --tr: 12;
+}
+
+.s2b .catch { --u: calc(100vw / 900 * 1.36); }
+
+.s2b .s2__checker {
+  justify-self: start;
+  margin-top: calc(953 * var(--u));
+  width: 100%;
+  height: calc(162 * var(--u));
+  background-size: calc(162 * var(--u)) calc(162 * var(--u));
+}
+
+.s2b .s2__scan { height: calc(20 * var(--u)); }

@@ -11,7 +11,7 @@
   --u: calc(min(100vw, 1440px) / 1440);
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 900px) {
   :root {
     --u: calc(100vw / 900);
   }
@@ -28,16 +28,20 @@ html, body {
   background: var(--green);
 }
 
-.v2, .v3 {
+.screen.v2, .screen.v3 {
   display: none;
 }
 
-@media (max-width: 1023px) {
-  .v1 { display: none; }
-  .v2 { display: block; }
+@media (max-width: 900px) {
+  .screen--2.v1 { display: none; }
+  .screen.v2 { display: grid; }
 }
 
 @media (max-width: 599px) {
-  .v2 { display: none; }
-  .v3 { display: block; }
+  .screen.v2 { display: none; }
+  .screen.v3 { display: grid; }
+}
+
+@media (max-width: 900px) {
+  .screen:not(.screen--2):not(.screen--3) { --u: calc(100vw / 1440); }
 }

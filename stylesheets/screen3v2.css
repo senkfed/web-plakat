@@ -1,0 +1,14 @@
+@media (max-width: 900px) {
+  .screen--3 {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: calc(1055 * var(--u)) calc(1141 * var(--u));
+    height: auto;
+  }
+
+  .screen--3 .banner { --u: calc(100vw / 900 * 1.32); }
+  .screen--3 .s3__right { align-items: start; }
+  .screen--3 .esc {
+    --u: calc(100vw / 900 * 1.19);
+    margin-top: calc(18 * var(--u));
+  }
+}
