@@ -1,0 +1,124 @@
+@property --shown { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+.screen--6 {
+  display: grid;
+  grid-template-columns: calc(26 * var(--u)) calc(974 * var(--u)) calc(28 * var(--u)) calc(386 * var(--u)) calc(26 * var(--u));
+  grid-template-rows: calc(744 * var(--u)) calc(34 * var(--u));
+  background: var(--yellow);
+  animation: list 16.8s linear infinite;
+}
+
+.conv {
+  grid-area: 1 / 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: calc(130 * var(--u)) calc(462 * var(--u)) calc(152 * var(--u));
+  background: var(--blue);
+  overflow: hidden;
+  isolation: isolate;
+}
+.belt {
+  grid-row: 2;
+  border-block: calc(32 * var(--u)) solid var(--pink);
+  background: var(--green);
+  overflow: hidden;
+}
+.track {
+  display: block;
+  width: calc(2422 * var(--u));
+  animation: belt 11.2s infinite ease-in-out;
+}
+.shoe, .sphere { fill: var(--pink); }
+.parcel { fill: var(--blue); stroke: var(--yellow); stroke-width: 12; }
+.bag ellipse { fill: none; stroke: var(--yellow); stroke-width: 14; }
+.bag polygon { fill: var(--blue); stroke: var(--yellow); stroke-width: 14; }
+.seam { fill: none; stroke: var(--green); stroke-width: 4.5; }
+
+.finish {
+  grid-row: 3;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+.finish > * { grid-area: 1 / 1; justify-self: start; }
+.finish__num {
+  margin: calc(-75 * var(--u)) 0 0 calc(-9 * var(--u));
+  font: 700 calc(300 * var(--u)) / calc(200 * var(--u)) "Tovar", sans-serif;
+  color: var(--yellow);
+}
+.finish__text {
+  align-self: end;
+  margin: 0 0 calc(-4 * var(--u)) calc(278 * var(--u));
+  font: 700 calc(88 * var(--u)) / calc(62 * var(--u)) "Helvetica Neue", "Arial Black", sans-serif;
+  color: var(--yellow);
+}
+.finish__flag {
+  margin-left: calc(715 * var(--u));
+  width: calc(160 * var(--u));
+  background: conic-gradient(transparent 25%, var(--yellow) 0 50%, transparent 0 75%, var(--yellow) 0);
+}
+
+.s6__scan {
+  grid-area: 1 / 1 / -1 / -1;
+  justify-self: start;
+  margin-left: calc(875 * var(--u));
+  width: calc(42 * var(--u));
+  background: var(--yellow);
+  mix-blend-mode: difference;
+}
+
+.list {
+  grid-area: 1 / 4;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  padding-left: calc(37 * var(--u));
+  background: var(--green);
+  font-family: "Helvetica Neue", "Arial Black", sans-serif;
+  font-weight: 700;
+  color: var(--yellow);
+}
+.list h2 {
+  margin: calc(33 * var(--u)) 0 0;
+  font: 700 calc(48 * var(--u)) / calc(47 * var(--u)) "Tovar", sans-serif;
+}
+.list ul { margin: calc(56 * var(--u)) 0 0; padding: 0; list-style: none; font-size: calc(20 * var(--u)); line-height: calc(52 * var(--u)); }
+.list li {
+  --k: clamp(0, var(--shown) - var(--n), 1);
+  opacity: var(--k);
+  translate: calc((1 - var(--k)) * -20 * var(--u)) 0;
+}
+.barcode {
+  align-self: end;
+  width: calc(315 * var(--u));
+  height: auto;
+  fill: var(--orange);
+}
+
+@keyframes belt {
+  0.0%  { translate: calc(-1387 * var(--u)) 0; }
+  17.0% { translate: calc(-1387 * var(--u)) 0; }
+  25.0% { translate: calc(-1033 * var(--u)) 0; }
+  42.0% { translate: calc(-1033 * var(--u)) 0; }
+  50.0% { translate: calc(-718.5 * var(--u)) 0; }
+  67.0% { translate: calc(-718.5 * var(--u)) 0; }
+  75.0% { translate: calc(-461.5 * var(--u)) 0; }
+  92.0% { translate: calc(-461.5 * var(--u)) 0; }
+  100.0% { translate: calc(-176 * var(--u)) 0; }
+}
+
+@keyframes list {
+  0.00%{ --shown: 0; }
+  1.80%{ --shown: 1; }
+  16.67%{ --shown: 1; }
+  18.47%{ --shown: 2; }
+  33.33%{ --shown: 2; }
+  35.13%{ --shown: 3; }
+  50.00%{ --shown: 3; }
+  51.80%{ --shown: 4; }
+  66.67%{ --shown: 4; }
+  68.47%{ --shown: 5; }
+  83.33%{ --shown: 5; }
+  85.13%{ --shown: 6; }
+  100%   { --shown: 6; }
+}
+
+@media (prefers-reduced-motion: reduce) { .track, .screen--6 { animation: none; } }
