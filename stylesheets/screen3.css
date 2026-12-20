@@ -28,7 +28,7 @@
   font-family: "Tovar", "Arial Black", Arial, sans-serif;
   font-weight: 700; font-size: calc(230 * var(--u)); line-height: 1;
   text-box: trim-both cap alphabetic;
-  translate: 0 calc(-14 * var(--u));
+  translate: 0 calc(-38 * var(--u));
 }
 .banner__title {
   grid-area: 1/1; justify-self: end; align-self: start;
@@ -57,8 +57,8 @@
   animation: ride 8s infinite backwards;
 }
 .ball--a { offset-path: path("M120 66 L218 150 L464 498 L554 498"); animation-delay: 0s; }
-.ball--b { offset-path: path("M122 338 L201 420 L448 770 L554 770"); animation-delay: 1.5s; }
-.ball--c { offset-path: path("M546 258 L446 330 L182 705 L108 705"); animation-delay: 0s; }
+.ball--b { offset-path: path("M122 338 L201 420 L448 770 L554 770"); animation-delay: 2s; }
+.ball--c { offset-path: path("M546 258 L446 330 L182 705 L108 705"); animation-delay: 1s; }
 
 @keyframes ride {
   0%      { offset-distance: 0%;   animation-timing-function: cubic-bezier(.45,0,.55,1); }
