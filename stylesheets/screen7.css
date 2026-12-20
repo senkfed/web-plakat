@@ -1,0 +1,112 @@
+.screen--7 {
+  display: grid;
+  grid-template-rows: calc(681 * var(--u)) calc(180 * var(--u));
+  background: var(--yellow);
+  overflow: hidden;
+}
+
+.pay {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: calc(440 * var(--u)) calc(241 * var(--u));
+  background: var(--green);
+}
+
+.card {
+  grid-area: 1 / 1 / 2 / 2;
+  display: grid;
+  justify-self: start;
+  align-self: start;
+  margin: calc(33 * var(--u)) 0 0 calc(76 * var(--u));
+  width: calc(1260 * var(--u));
+  height: calc(447 * var(--u));          /* низ карты прячется под терминалом */
+  border-radius: calc(36 * var(--u)) calc(36 * var(--u)) 0 0;
+  background: var(--orange);
+  translate: calc(-1336 * var(--u)) 0;
+  animation: card 12s infinite;
+}
+
+.card > * { grid-area: 1 / 1; }
+.card__stripe {
+  align-self: start;
+  margin-top: calc(112 * var(--u));
+  height: calc(94 * var(--u));
+  background: var(--yellow);
+}
+.card__text {
+  align-self: start;
+  margin: calc(262 * var(--u)) 0 0 calc(57 * var(--u));
+  font: 700 calc(90 * var(--u)) / 1 "Tovar", sans-serif;
+  color: var(--green);
+}
+
+.terminal {
+  grid-area: 2 / 1;
+  display: grid;
+  padding: calc(50 * var(--u)) calc(60 * var(--u)) calc(52 * var(--u)) calc(46 * var(--u));
+  background: var(--blue);
+  position: relative;
+  z-index: 1;
+}
+
+.terminal__screen {
+  display: grid;
+  align-items: center;
+  padding-left: calc(35 * var(--u));
+  background: var(--pink);
+  font: 700 calc(96 * var(--u)) / 1 "DatDot", "Helvetica Neue", monospace;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--yellow);
+}
+
+.msg { grid-area: 1 / 1; }
+.msg--a { animation: msg-a 12s infinite; }
+.msg--b { animation: msg-b 12s infinite; opacity: 0; }
+.msg--c { animation: msg-c 12s infinite; opacity: 0; }
+.ell { letter-spacing: -0.35em; }
+.ell--2 { animation: dot-2 12s infinite; }
+.ell--3 { animation: dot-3 12s infinite; }
+
+
+.foot {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: calc(8 * var(--u)) calc(76 * var(--u)) 0 calc(44 * var(--u));
+}
+.foot__name {
+  font: 700 calc(40 * var(--u)) / calc(43 * var(--u)) "Tovar", sans-serif;
+  color: var(--green);
+}
+.foot__name--r { text-align: right; }
+.foot__logo {
+  display: block;
+  width: calc(230 * var(--u));
+  height: auto;
+  rotate: -7deg;
+  transition: scale .35s cubic-bezier(.2, .8, .2, 1);
+  cursor: pointer;
+}
+.foot__logo:hover { scale: 1.1; }
+
+/* --- анимация, цикл 18 с ---
+   0–1 пусто · 1–5 карта едет к центру · 5–6 пауза · 6–11 «обработка платежа» + точки
+   11–14 карта уезжает · 14–18 «успешно!» */
+@keyframes card {
+  0%, 5.5%   { translate: calc(-1336 * var(--u)) 0; animation-timing-function: ease-in-out; }
+  27.8%, 61.1% { translate: 0 0; animation-timing-function: ease-in; }
+  77.8%      { translate: calc(1364 * var(--u)) 0; }
+  77.9%, 100% { translate: calc(-1336 * var(--u)) 0; }
+}
+@keyframes msg-a { 0%, 33.3% { opacity: 1; } 33.4%, 100% { opacity: 0; } }
+@keyframes msg-b { 0%, 33.3% { opacity: 0; } 33.4%, 77.7% { opacity: 1; } 77.8%, 100% { opacity: 0; } }
+@keyframes msg-c { 0%, 77.7% { opacity: 0; } 77.8%, 100% { opacity: 1; } }
+@keyframes dot-2 { 0%, 42.5% { opacity: 0; } 42.6%, 100% { opacity: 1; } }
+@keyframes dot-3 { 0%, 51.8% { opacity: 0; } 51.9%, 100% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .msg, .ell { animation: none; }
+  .msg--a { opacity: 1; }
+}
+
